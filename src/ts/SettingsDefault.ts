@@ -12,6 +12,8 @@ export type Settings = {
 	useSliders: boolean;
 	resetButton: boolean;
 	allowSkipLive: boolean;
+
+	spotify_id: string;
 };
 
 export const settingsDefault = {
@@ -28,4 +30,6 @@ export const settingsDefault = {
 	useSliders: false,
 	resetButton: false,
 	allowSkipLive: true,
+
+	spotify_id: "",
 };

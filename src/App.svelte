@@ -14,6 +14,7 @@ import { exit } from "@tauri-apps/plugin-process";
 import PlayListTrack from "./lib/PlayListTrack.svelte";
 import PlayListAnotation from "./lib/PlayListAnnotation.svelte";
 import PlayListVideo from "./lib/PlayListVideo.svelte";
+import PlayListSpotify from "./lib/PlayListSpotify.svelte";
 import TrackListItem from "./lib/TrackListItem.svelte";
 import TopBar from "./lib/TopBar.svelte";
 import Hotkey from "./lib/Hotkey.svelte";
@@ -42,9 +43,7 @@ import {
 	playlistZoom,
 	playlistZoomExact,
 	paths,
-
-	missingFiles
-
+	missingFiles,
 } from "./ts/Stores.svelte";
 import { updateProjectorList, DropHandler } from "./ts/Utils";
 import {
@@ -54,7 +53,7 @@ import {
 	checkSettingsExist,
 	openPlaylist,
 	relinkDir,
-	saveSettings
+	saveSettings,
 } from "./ts/SaveLoad.svelte";
 import { createNativeMenu } from "./ts/Menus.svelte";
 import { lastFolderFromPath } from "./ts/FileUtils";
@@ -65,6 +64,7 @@ import type {
 	PlaylistAnnotation,
 	PlaylistImage,
 	PlaylistLoop,
+	PlaylistSpotify,
 } from "./ts/Types";
 
 // i18n
@@ -351,9 +351,9 @@ $effect(() => {
 		show: $showProjector,
 	});
 });
-$effect((() => {
+$effect(() => {
 	locale.set($settings.lang as string);
-}))
+});
 </script>
 
 {#if $splash}
@@ -372,6 +372,7 @@ $effect((() => {
 			{#if $settings.debug}
 				<TracklistBuildIn name="loop" />
 			{/if}
+			<TracklistBuildIn name="spotify" />
 
 			<!--Source Folders-->
 			{#each paths.srcFiles as p, i}
@@ -484,6 +485,12 @@ $effect((() => {
 				<PlayListLoop
 					bind:this={playlistElements[i]}
 					bind:track={playlist[i] as PlaylistLoop}
+					id={i}
+				/>
+			{:else if t.type === "spotify"}
+				<PlayListSpotify
+					bind:this={playlistElements[i]}
+					bind:track={playlist[i] as PlaylistSpotify}
 					id={i}
 				/>
 			{/if}

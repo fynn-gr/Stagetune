@@ -233,6 +233,21 @@
 				}
 			}
 
+			.spotify-status {
+				position: absolute;
+				right: 8rem;
+				bottom: 4rem;
+				z-index: 2;
+				max-width: 70%;
+				padding: 2rem 6rem;
+				border-radius: 4rem;
+				background-color: var(--playlist-item-BG);
+				color: var(--text);
+				font-size: 12rem;
+				line-height: 16rem;
+				pointer-events: none;
+			}
+
 			.title {
 				position: relative;
 				flex: 1;

@@ -29,10 +29,17 @@ import SettingsSelect from "./pureUI/components/settings/SettingsSelect.svelte";
 import { settingsDefault, type Settings } from "./ts/SettingsDefault";
 import SettingsValue from "./pureUI/components/settings/SettingsValue.svelte";
 import { checkUpdate } from "./ts/Update";
+import {
+	authorizeSpotify,
+	hasSpotifySession,
+	signOutSpotify,
+	spotifyApiRequest,
+} from "./ts/SpotifyAuth";
 
 import { _, addMessages, init, locale } from "svelte-i18n";
 import en from "./lang/en.json";
 import de from "./lang/de.json";
+import SettingsString from "./pureUI/components/settings/SettingsString.svelte";
 
 const settings = writable<Settings>(settingsDefault);
 const uiPlatform = writable<string>("win");
@@ -43,6 +50,10 @@ let stagetuneVersion: string = $state("");
 let tauriVersion: string = $state("");
 let recent: Array<string> = []; //keep to save settings file
 let update: null | {version: string, notes: string, url: string} = $state(null);
+let spotifyConnected = $state(hasSpotifySession());
+let spotifyBusy = $state(false);
+let spotifyAccount = $state("");
+let spotifyMessage = $state("");
 
 load();
 console.log($settings);
@@ -101,12 +112,45 @@ async function load() {
 			baseDir: BaseDirectory.Config,
 		}).then(async e => {
 			const obj = JSON.parse(e);
-			settings.set(obj.settings);
+			settings.set({ ...settingsDefault, ...obj.settings });
 			uiPlatform.set(obj.uiPlatform);
 			recent = obj.recent;
 			console.log("loaded settings", $settings);
 		});
 	});
+}
+
+async function connectSpotify() {
+	spotifyBusy = true;
+	spotifyMessage = "";
+	try {
+		await authorizeSpotify($settings.spotify_id);
+		spotifyConnected = true;
+		await emit("spotify-auth-changed");
+		try {
+			const profile = await spotifyApiRequest<{ display_name?: string }>(
+				"me",
+				$settings.spotify_id,
+			);
+			spotifyAccount = profile.display_name ?? "";
+			spotifyMessage = $_("spotifyConnected");
+		} catch (error) {
+			spotifyMessage = error instanceof Error ? error.message : String(error);
+		}
+	} catch (error) {
+		spotifyConnected = hasSpotifySession();
+		spotifyMessage = error instanceof Error ? error.message : String(error);
+	} finally {
+		spotifyBusy = false;
+	}
+}
+
+async function disconnectSpotify() {
+	signOutSpotify();
+	spotifyConnected = false;
+	spotifyAccount = "";
+	spotifyMessage = "";
+	await emit("spotify-auth-changed");
 }
 
 onMount(async () => {
@@ -288,6 +332,28 @@ $effect(() => {
 						checkboxName={$_("developerFeatures")}
 						{onChange}
 					/>
+					<SettingsString
+						name={$_("spotifyClientID")}
+						bind:value={$settings.spotify_id}
+						{onChange}
+					/>
+					<p>{$_("spotifyRedirectHelp")}</p>
+					<button onclick={connectSpotify} disabled={spotifyBusy}>
+						{spotifyBusy
+							? $_("spotifyConnecting")
+							: spotifyConnected
+								? $_("spotifyReconnect")
+								: $_("spotifyConnect")}
+					</button>
+					{#if spotifyConnected}
+						<button onclick={disconnectSpotify}>{$_("spotifyDisconnect")}</button>
+					{/if}
+					{#if spotifyAccount}
+						<p>{$_("spotifyAccount")}: {spotifyAccount}</p>
+					{/if}
+					{#if spotifyMessage}
+						<p role="status">{spotifyMessage}</p>
+					{/if}
 				</div>
 			{/if}
 		{/if}

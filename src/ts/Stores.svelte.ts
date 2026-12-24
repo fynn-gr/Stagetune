@@ -5,6 +5,7 @@ import type {
 	PlaylistAnnotation,
 	PlaylistImage,
 	PlaylistLoop,
+	PlaylistSpotify,
 	PlaylistTrack,
 	PlaylistVideo,
 	SrcDirectory,
@@ -48,6 +49,7 @@ export const currentDragging = writable<
 	| PlaylistAnnotation
 	| PlaylistImage
 	| PlaylistLoop
+	| PlaylistSpotify
 	| null
 >(null); //dragging object
 export const draggingOrigin = writable<"src" | "playlist" | null>(null);
@@ -64,6 +66,7 @@ export const playlist: Array<
 	| PlaylistAnnotation
 	| PlaylistImage
 	| PlaylistLoop
+	| PlaylistSpotify
 > = $state([]);
 export const playlistZoom = writable<number>(72);
 export const playlistZoomExact = writable<number>(72);

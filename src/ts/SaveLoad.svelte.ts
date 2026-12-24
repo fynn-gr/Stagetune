@@ -25,6 +25,7 @@ import {
 	paths,
 } from "./Stores.svelte";
 import type { SaveFile } from "./Types";
+import { settingsDefault } from "./SettingsDefault";
 import { createNativeMenu } from "./Menus.svelte";
 import { setUIScale } from "./Utils";
 
@@ -279,7 +280,7 @@ export async function loadSettings(activateSplash = false) {
 			baseDir: BaseDirectory.Config,
 		}).then(e => {
 			const obj = JSON.parse(e);
-			settings.set(obj.settings);
+			settings.set({ ...settingsDefault, ...obj.settings });
 			uiPlatform.set(obj.uiPlatform);
 			paths.recent = obj.recent;
 			console.log("loaded settings", obj);

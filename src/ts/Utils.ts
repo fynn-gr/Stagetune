@@ -11,6 +11,7 @@ import type {
 	PlaylistAnnotation,
 	PlaylistImage,
 	PlaylistLoop,
+	PlaylistSpotify,
 	PlaylistTrack,
 	PlaylistVideo,
 	videoListElement,
@@ -96,6 +97,14 @@ export function createPlaylistItem(
 				annotation: { text: name, color: null },
 			};
 			playlist.splice(playlist.length, 0, newAnnotation);
+			break;
+		case "spotify":
+			let newSpotify: PlaylistSpotify = {
+				type: "spotify",
+				name: name,
+				annotation: null,
+			};
+			playlist.splice(playlist.length, 0, newSpotify);
 			break;
 	}
 }

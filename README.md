@@ -15,6 +15,10 @@ Stagetune is made to setup audio and video to play during live shows. It include
 
 currently macOS 10.15+ and Windows 10+ are supported.
 
+## Spotify setup
+
+Spotify playback uses Spotify's Authorization Code with PKCE flow. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), register `http://127.0.0.1:8000/callback` as a Redirect URI, then enable Developer Features in Stagetune's Developer settings, enter its Client ID, and choose **Connect Spotify**. The app uses short-lived access tokens and refreshes them without storing a Client Secret. Spotify Web Playback requires a Premium account.
+
 ## Development Setup
 
 Install the following dependencies:

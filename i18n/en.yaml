@@ -42,6 +42,16 @@ update: Update
 available: is available
 developer: Developer
 developerFeatures: Developer Features
+spotifyClientID: Spotify Client ID
+spotifyRedirectHelp: Register http://127.0.0.1:8000/callback as a Redirect URI in your Spotify app.
+spotifyConnect: Connect Spotify
+spotifyReconnect: Reconnect Spotify
+spotifyConnecting: Connecting...
+spotifyDisconnect: Disconnect Spotify
+spotifyConnected: Connected to Spotify.
+spotifyAccount: Spotify account
+spotifyPlayerUnavailable: Spotify isn't connected. Connect it in Developer settings.
+spotifyPlaybackTransfer: Start playback in Spotify and select the Stagetune Web Player.
 
 # keymap
 play: Play

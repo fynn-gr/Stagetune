@@ -3,7 +3,7 @@ import { currentDragging, draggingOrigin } from "@/ts/Stores.svelte";
 import { _ } from "svelte-i18n";
 
 interface Props {
-	name: "annotation" | "loop" ;
+	name: "annotation" | "loop" | "spotify" ;
 }
 let { name }: Props = $props();
 
@@ -42,6 +42,8 @@ function handleDragEnd(e: any) {
 		<img src="./icons/topbar/comment.svg" alt="" />
 	{:else if name == "loop"}
 		<img src="./icons/topbar/loop.svg" alt="" />
+	{:else if name == "spotify"}
+		<img src="./icons/topbar/spotify.svg" alt="" />
 	{/if}
 	<p>{$_(name)}</p>
 </div>

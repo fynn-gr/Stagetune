@@ -1,6 +1,6 @@
 import type { MouseEventHandler } from "svelte/elements";
 
-export type ItemType = "track" | "video" | "image" | "annotation" | "loop";
+export type ItemType = "track" | "video" | "image" | "annotation" | "loop" | "spotify";
 
 export type PlaylistTrack = {
 	type: "track"; // type of item
@@ -75,6 +75,14 @@ export type PlaylistLoop = {
 	length?: number; // For compatibility
 	edit?: { in: number; out: number }; // For compatibility with editor
 };
+
+export type PlaylistSpotify = {
+	type: "spotify"; // type of item
+	name?: string; //title of the item
+	playing?: boolean; //is currently playing
+	timeCode?: number; //seconds playhead is at, not including cut In
+	annotation: { text: string; color: string | null } | null; //annotation text and color, if the item is an annotation, this is also the prop used
+}
 
 export type SaveFile = {
 	meta: {
